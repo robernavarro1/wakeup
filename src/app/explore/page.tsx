@@ -571,22 +571,35 @@ function AllView({ allPros }: { allPros: typeof DEMO_PROFESSIONALS }) {
 
       <SectionCard title="Top Podcasts Espirituales" icon="◈">
         {topPodcasts.map((pod) => (
-          <GlassCard key={pod.id}>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300">
-                Top
-              </span>
-              <span className="text-xs text-white/60">
-                {pod.episodes} episodios
-              </span>
-            </div>
-            <h3 className="font-semibold text-white">{pod.title}</h3>
-            <p className="mt-1 text-sm text-white/70">por {pod.host}</p>
-            <p className="mt-2 text-xs text-white/60">{pod.duration}</p>
-            <p className="mt-1 line-clamp-2 text-sm text-purple-200/70">
-              {pod.description}
-            </p>
-          </GlassCard>
+          <a
+            key={pod.id}
+            href={pod.url || "#"}
+            target={pod.url ? "_blank" : undefined}
+            rel={pod.url ? "noopener noreferrer" : undefined}
+            className="block"
+          >
+            <GlassCard>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs text-amber-300">
+                  Top
+                </span>
+                <span className="text-xs text-white/60">
+                  {pod.episodes} episodios
+                </span>
+              </div>
+              <h3 className="font-semibold text-white">{pod.title}</h3>
+              <p className="mt-1 text-sm text-white/70">por {pod.host}</p>
+              <p className="mt-2 text-xs text-white/60">{pod.duration}</p>
+              <p className="mt-1 line-clamp-2 text-sm text-purple-200/70">
+                {pod.description}
+              </p>
+              {pod.url && (
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-purple-400 hover:text-purple-300">
+                  Escuchar en Spotify →
+                </span>
+              )}
+            </GlassCard>
+          </a>
         ))}
       </SectionCard>
 
@@ -803,50 +816,76 @@ function PodcastsView() {
 
       <SectionCard title="Top Podcasts" icon="☆">
         {topPodcasts.map((pod) => (
-          <GlassCard key={pod.id}>
-            <div className="mb-3 flex items-center justify-between">
-              <span className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2.5 py-0.5 text-xs font-semibold text-white">
-                Top Podcast
-              </span>
-              <span className="text-xs text-white/60">
-                {pod.episodes} ep.
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-white">{pod.title}</h3>
-            <p className="mt-1 text-sm text-white/70">
-              por {pod.host} &middot; {pod.duration}
-            </p>
-            <p className="mt-3 line-clamp-2 text-sm text-purple-200/70">
-              {pod.description}
-            </p>
-            <div className="mt-4 flex items-center gap-2">
-              <span className="rounded-md bg-purple-500/20 px-2 py-0.5 text-xs text-purple-300">
-                {(() => {
-                  const cat = CATEGORIES.find((c) => c.id === pod.category)
-                  return cat ? `${cat.icon} ${cat.name}` : pod.category
-                })()}
-              </span>
-            </div>
-          </GlassCard>
+          <a
+            key={pod.id}
+            href={pod.url || "#"}
+            target={pod.url ? "_blank" : undefined}
+            rel={pod.url ? "noopener noreferrer" : undefined}
+            className="block"
+          >
+            <GlassCard>
+              <div className="mb-3 flex items-center justify-between">
+                <span className="rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2.5 py-0.5 text-xs font-semibold text-white">
+                  Top Podcast
+                </span>
+                <span className="text-xs text-white/60">
+                  {pod.episodes} ep.
+                </span>
+              </div>
+              <h3 className="text-lg font-bold text-white">{pod.title}</h3>
+              <p className="mt-1 text-sm text-white/70">
+                por {pod.host} &middot; {pod.duration}
+              </p>
+              <p className="mt-3 line-clamp-2 text-sm text-purple-200/70">
+                {pod.description}
+              </p>
+              <div className="mt-4 flex items-center gap-2">
+                <span className="rounded-md bg-purple-500/20 px-2 py-0.5 text-xs text-purple-300">
+                  {(() => {
+                    const cat = CATEGORIES.find((c) => c.id === pod.category)
+                    return cat ? `${cat.icon} ${cat.name}` : pod.category
+                  })()}
+                </span>
+                {pod.url && (
+                  <span className="text-xs font-medium text-purple-400">
+                    Escuchar →
+                  </span>
+                )}
+              </div>
+            </GlassCard>
+          </a>
         ))}
       </SectionCard>
 
       <SectionCard title="Más Podcasts Recomendados" icon="♪">
         {otherPodcasts.map((pod) => (
-          <GlassCard key={pod.id}>
-            <h3 className="font-semibold text-white">{pod.title}</h3>
-            <p className="mt-1 text-sm text-white/70">
-              por {pod.host} &middot; {pod.duration}
-            </p>
-            <p className="mt-2 line-clamp-2 text-sm text-purple-200/70">
-              {pod.description}
-            </p>
-            <div className="mt-3 flex items-center gap-2">
-              <span className="text-xs text-white/60">
-                {pod.episodes} episodios
-              </span>
-            </div>
-          </GlassCard>
+          <a
+            key={pod.id}
+            href={pod.url || "#"}
+            target={pod.url ? "_blank" : undefined}
+            rel={pod.url ? "noopener noreferrer" : undefined}
+            className="block"
+          >
+            <GlassCard>
+              <h3 className="font-semibold text-white">{pod.title}</h3>
+              <p className="mt-1 text-sm text-white/70">
+                por {pod.host} &middot; {pod.duration}
+              </p>
+              <p className="mt-2 line-clamp-2 text-sm text-purple-200/70">
+                {pod.description}
+              </p>
+              <div className="mt-3 flex items-center gap-2">
+                <span className="text-xs text-white/60">
+                  {pod.episodes} episodios
+                </span>
+                {pod.url && (
+                  <span className="text-xs font-medium text-purple-400">
+                    Escuchar →
+                  </span>
+                )}
+              </div>
+            </GlassCard>
+          </a>
         ))}
       </SectionCard>
     </div>
@@ -881,42 +920,68 @@ function OcultismoPodcastsView() {
 
       <SectionCard title="Podcasts Destacados" icon="☆">
         {topOculto.map((pod) => (
-          <GlassCard key={pod.id}>
-            <div className="mb-3 flex items-center justify-between">
-              <span className="rounded-full bg-gradient-to-r from-gray-700 to-zinc-700 px-2.5 py-0.5 text-xs font-semibold text-gray-200">
-                Top Ocultismo
-              </span>
-              <span className="text-xs text-white/60">
-                {pod.episodes} ep.
-              </span>
-            </div>
-            <h3 className="text-lg font-bold text-white">{pod.title}</h3>
-            <p className="mt-1 text-sm text-white/70">
-              por {pod.host} &middot; {pod.duration}
-            </p>
-            <p className="mt-3 line-clamp-2 text-sm text-purple-200/70">
-              {pod.description}
-            </p>
-          </GlassCard>
+          <a
+            key={pod.id}
+            href={pod.url || "#"}
+            target={pod.url ? "_blank" : undefined}
+            rel={pod.url ? "noopener noreferrer" : undefined}
+            className="block"
+          >
+            <GlassCard>
+              <div className="mb-3 flex items-center justify-between">
+                <span className="rounded-full bg-gradient-to-r from-gray-700 to-zinc-700 px-2.5 py-0.5 text-xs font-semibold text-gray-200">
+                  Top Ocultismo
+                </span>
+                <span className="text-xs text-white/60">
+                  {pod.episodes} ep.
+                </span>
+              </div>
+              <h3 className="text-lg font-bold text-white">{pod.title}</h3>
+              <p className="mt-1 text-sm text-white/70">
+                por {pod.host} &middot; {pod.duration}
+              </p>
+              <p className="mt-3 line-clamp-2 text-sm text-purple-200/70">
+                {pod.description}
+              </p>
+              {pod.url && (
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-purple-400 hover:text-purple-300">
+                  Escuchar →
+                </span>
+              )}
+            </GlassCard>
+          </a>
         ))}
       </SectionCard>
 
       <SectionCard title="Más Podcasts Recomendados" icon="♪">
         {otherOculto.map((pod) => (
-          <GlassCard key={pod.id}>
-            <h3 className="font-semibold text-white">{pod.title}</h3>
-            <p className="mt-1 text-sm text-white/70">
-              por {pod.host} &middot; {pod.duration}
-            </p>
-            <p className="mt-2 line-clamp-2 text-sm text-purple-200/70">
-              {pod.description}
-            </p>
-            <div className="mt-3 flex items-center gap-2">
-              <span className="text-xs text-white/60">
-                {pod.episodes} episodios
-              </span>
-            </div>
-          </GlassCard>
+          <a
+            key={pod.id}
+            href={pod.url || "#"}
+            target={pod.url ? "_blank" : undefined}
+            rel={pod.url ? "noopener noreferrer" : undefined}
+            className="block"
+          >
+            <GlassCard>
+              <h3 className="font-semibold text-white">{pod.title}</h3>
+              <p className="mt-1 text-sm text-white/70">
+                por {pod.host} &middot; {pod.duration}
+              </p>
+              <p className="mt-2 line-clamp-2 text-sm text-purple-200/70">
+                {pod.description}
+              </p>
+              <div className="mt-3 flex items-center gap-2">
+                <span className="text-xs text-white/60">
+                  {pod.episodes} episodios
+                </span>
+                {pod.url && (
+                  <span className="text-xs font-medium text-purple-400">
+                    Escuchar →
+                  </span>
+                )}
+              </div>
+            </GlassCard>
+          </a>
         ))}
       </SectionCard>
     </div>
