@@ -14,9 +14,9 @@ export async function generateMetadata({
     where: { id },
     select: { name: true, professionalProfile: { select: { title: true, bio: true } } },
   })
-  if (!user) return { title: "Profesional no encontrado — Wakeup" }
+  if (!user) return { title: "Profesional no encontrado" }
   return {
-    title: `${user.name} — Wakeup`,
+    title: `${user.name}`,
     description: user.professionalProfile?.bio || user.professionalProfile?.title || `Perfil de ${user.name} en Wakeup`,
     openGraph: {
       title: `${user.name} — Wakeup`,
@@ -88,7 +88,7 @@ export default async function ProfessionalPage({
       <div className="rounded-2xl border border-purple-500/20 bg-gradient-to-br from-purple-950/80 to-indigo-950/60 p-8 shadow-xl shadow-purple-950/40">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-6">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/30 to-amber-500/20 text-3xl font-bold text-purple-200 shadow-lg">
+            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/30 to-amber-500/20 text-3xl font-bold text-purple-200 shadow-lg">
               {user.name?.[0] || "?"}
             </div>
             <div>

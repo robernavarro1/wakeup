@@ -5,7 +5,7 @@ import type { Metadata } from "next"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Profesionales — Wakeup",
+  title: "Profesionales",
   description: "Encuentra profesionales del bienestar holístico: yoga, meditación, reiki, tarot, astrología y más. Conecta con tu guía ideal.",
   openGraph: { title: "Profesionales — Wakeup", description: "Conecta con profesionales del despertar espiritual" },
 }
@@ -14,7 +14,7 @@ export default async function ProfessionalsPage() {
   const professionals = await prisma.user.findMany({
     where: {
       role: "PROFESSIONAL",
-      professionalProfile: { published: true },
+      professionalProfile: { published: true, NOT: { title: "Wakeup Store" } },
     },
     include: {
       professionalProfile: true,

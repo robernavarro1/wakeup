@@ -18,9 +18,9 @@ export async function generateMetadata({
     where: { id },
     select: { name: true, description: true },
   })
-  if (!product) return { title: "Producto no encontrado — Wakeup" }
+  if (!product) return { title: "Producto no encontrado" }
   return {
-    title: `${product.name} — Wakeup`,
+    title: `${product.name}`,
     description: product.description || `Compra ${product.name} en Wakeup`,
     openGraph: { title: product.name, description: product.description || "" },
   }

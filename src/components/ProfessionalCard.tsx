@@ -50,7 +50,17 @@ export function ProfessionalCard({ pro }: { pro: Pro }) {
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold text-white">{pro.name}</p>
             <p className="truncate text-sm text-purple-300/80">{pro.title}</p>
-            <StarRating rating={pro.rating} count={pro.reviews} />
+            {pro.id.startsWith("demo") ? (
+              <span className="mt-0.5 inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-white/60">
+                Perfil de ejemplo
+              </span>
+            ) : pro.reviews > 0 ? (
+              <StarRating rating={pro.rating} count={pro.reviews} />
+            ) : (
+              <span className="mt-0.5 inline-block rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-amber-300">
+                Nuevo en Wakeup
+              </span>
+            )}
           </div>
         </div>
         <p className="mt-3 line-clamp-2 text-sm text-purple-200/70">

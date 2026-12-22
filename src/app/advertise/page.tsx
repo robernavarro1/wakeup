@@ -37,7 +37,7 @@ export default function AdvertisePage() {
           <span className="text-5xl opacity-40">☥</span>
           <h1 className="mt-6 text-4xl font-bold text-white">Publicita tu perfil</h1>
           <p className="mx-auto mt-4 max-w-xl text-white/70">
-            Aparece en el carrusel del explorador de Wakeup y haz que cientos de personas descubran tus servicios.
+            Aparece en el carrusel del explorador de Wakeup y haz que más personas descubran tus servicios.
           </p>
         </div>
 

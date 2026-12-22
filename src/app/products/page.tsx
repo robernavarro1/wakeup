@@ -8,7 +8,7 @@ import type { Metadata } from "next"
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
-  title: "Tienda — Wakeup",
+  title: "Tienda",
   description: "Productos para tu despertar espiritual: esterillas de yoga, cojines de meditación, cuencos tibetanos, tarot, incienso y más.",
   openGraph: { title: "Tienda — Wakeup", description: "Productos para el bienestar holístico y espiritual" },
 }

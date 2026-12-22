@@ -57,7 +57,7 @@ export function FeaturedCarousel() {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(245,158,11,0.1),transparent_60%)]" />
       <div className="absolute right-4 top-4 z-10 flex items-center gap-1.5 rounded-full bg-amber-500/25 px-3.5 py-1.5 text-[11px] font-bold text-amber-200 border border-amber-400/40">
         <span className="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse" />
-        DESTACADO
+        {p.id.startsWith("demo") ? "EJEMPLO" : "DESTACADO"}
       </div>
       <div className="relative mx-auto max-w-3xl px-4 text-center">
         <Link

@@ -160,7 +160,7 @@ async function fetchRealProfessionals() {
     })
 
     return users
-      .filter((u) => u.professionalProfile)
+      .filter((u) => u.professionalProfile && u.professionalProfile.title !== "Wakeup Store")
       .map((u) => {
         const p = u.professionalProfile!
         const specialties = p.specialties
@@ -498,7 +498,7 @@ export default async function ExplorePage({
           href="/auth/register"
           className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-amber-600 py-3 text-sm font-bold text-white shadow-xl shadow-purple-600/40 transition hover:shadow-purple-600/60"
         >
-          ✦ Regístrate gratis — 20% en tu primera reserva
+          ✦ Regístrate gratis y reserva sin comisiones
         </Link>
       </div>
     </div>
@@ -540,7 +540,7 @@ function AllView({ allPros }: { allPros: typeof DEMO_PROFESSIONALS }) {
           }
         `}</style>
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-widest text-amber-400/80 mb-2">✦ Tu primera reserva con 20% de descuento</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-amber-400/80 mb-2">✦ Reserva directa con el profesional</p>
           <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
             Yoga, Reiki, Meditación, Tarot y más.
             <br />

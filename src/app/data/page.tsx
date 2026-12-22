@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "Gestión de Datos — Wakeup",
+  title: "Gestión de Datos",
   description: "Gestión de datos personales y consentimiento en Wakeup",
 }
 
