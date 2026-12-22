@@ -15,7 +15,7 @@ export default async function ProfessionalsPage() {
     where: {
       role: "PROFESSIONAL",
       professionalProfile: { published: true },
-      NOT: { email: "tienda@wakeup-app.com" },
+      NOT: [{ email: "tienda@wakeup-app.com" }, { name: { in: ["Wakeup Store", "Wakeup Tienda"] } }],
     },
     include: {
       professionalProfile: true,

@@ -151,6 +151,7 @@ function DailyPhrase() {
 
 // La cuenta de la tienda no es un profesional: no debe aparecer en los listados.
 const STORE_EMAIL = "tienda@wakeup-app.com"
+const STORE_NAMES = ["Wakeup Store", "Wakeup Tienda"]
 
 async function fetchRealProfessionals() {
   try {
@@ -163,7 +164,7 @@ async function fetchRealProfessionals() {
     })
 
     return users
-      .filter((u) => u.professionalProfile && u.email !== STORE_EMAIL)
+      .filter((u) => u.professionalProfile && u.email !== STORE_EMAIL && !STORE_NAMES.includes(u.name || ""))
       .map((u) => {
         const p = u.professionalProfile!
         const specialties = p.specialties
