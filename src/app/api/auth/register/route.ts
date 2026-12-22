@@ -4,6 +4,7 @@ import crypto from "crypto"
 import { prisma } from "@/lib/prisma"
 import { getResend, MAIL_FROM, MAIL_REPLY_TO } from "@/lib/resend"
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit"
+import { notifyAdmin, notifyError } from "@/lib/notify"
 
 export async function POST(request: Request) {
   const ip = getClientIp(request)
@@ -143,9 +144,15 @@ export async function POST(request: Request) {
       console.log("Email not sent (Resend not configured)", e instanceof Error ? e.message : "")
     }
 
+    await notifyAdmin(
+      user.role === "PROFESSIONAL" ? "Nuevo profesional registrado" : "Nuevo usuario registrado",
+      { Nombre: user.name || "(sin nombre)", Email: user.email, Tipo: user.role === "PROFESSIONAL" ? "Profesional" : "Cliente" }
+    )
+
     return NextResponse.json({ success: true }, { status: 201 })
   } catch (error) {
     console.error("Register error:", error)
+    await notifyError("registro (/api/auth/register)", error)
     return NextResponse.json(
       { error: "Error al crear la cuenta" },
       { status: 500 }

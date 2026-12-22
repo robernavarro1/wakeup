@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { stripe } from "@/lib/stripe"
 import { prisma } from "@/lib/prisma"
 import { getResend, MAIL_FROM, MAIL_REPLY_TO } from "@/lib/resend"
+import { notifyAdmin, notifyError } from "@/lib/notify"
 
 export async function POST(request: Request) {
   const body = await request.text()
@@ -127,6 +128,15 @@ export async function POST(request: Request) {
             })
 
             const usedPromo = (session.metadata?.promoCode as string) || ""
+            const subUser = await prisma.user.findUnique({ where: { id: userId }, select: { name: true, email: true } })
+            await notifyAdmin(hasCard ? "Suscripción activada" : "Suscripción sin tarjeta (pendiente)", {
+              Profesional: subUser?.name || "(sin nombre)",
+              Email: subUser?.email || "",
+              Plan: plan,
+              Estado: hasCard ? subStatus : "PENDING_CARD",
+              Código: usedPromo || "ninguno",
+              "Fin de la prueba": trialEndsAt ? trialEndsAt.toLocaleDateString("es-ES") : "",
+            })
             if (usedPromo) {
               const promo = await prisma.promoCode.findUnique({
                 where: { code: usedPromo.toUpperCase().trim() },
@@ -253,6 +263,10 @@ export async function POST(request: Request) {
               where: { id: existing.id },
               data: { status: "PAST_DUE" },
             })
+            await notifyAdmin("Pago de suscripción fallido", {
+              Suscripción: subId,
+              Importe: failedInvoice.amount_due ? `${(failedInvoice.amount_due / 100).toFixed(2)} €` : "",
+            })
           }
         }
         break
@@ -262,6 +276,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ received: true })
   } catch (error) {
     console.error("Webhook error:", error)
+    await notifyError("webhook de Stripe", error)
     return NextResponse.json({ error: "Webhook error" }, { status: 500 })
   }
 }

@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { stripe } from "@/lib/stripe"
 import { PLANS, AD_PLANS } from "@/lib/plans"
+import { notifyError } from "@/lib/notify"
 
 /**
  * Devuelve la tarifa mensual del plan en Stripe, reutilizándola si ya existe.
@@ -268,6 +269,7 @@ export async function POST(request: Request) {
     }
     return NextResponse.json(result)
   } catch (error) {
+    await notifyError("suscripción (/api/subscription)", error)
     console.error("Subscription error:", error)
     const msg = error instanceof Error ? error.message : "Error desconocido"
     return NextResponse.json({ error: `Error al crear suscripción: ${msg}` }, { status: 500 })
@@ -325,6 +327,7 @@ export async function PUT(request: Request) {
     }
     return NextResponse.json(result)
   } catch (error) {
+    await notifyError("suscripción (/api/subscription)", error)
     console.error("Subscription PUT error:", error)
     const msg = error instanceof Error ? error.message : "Error desconocido"
     return NextResponse.json({ error: `Error: ${msg}` }, { status: 500 })
@@ -360,6 +363,7 @@ export async function DELETE() {
 
     return NextResponse.json({ success: true, message: "Suscripción cancelada. Puedes contratar un nuevo plan cuando quieras." })
   } catch (error) {
+    await notifyError("suscripción (/api/subscription)", error)
     console.error("Subscription DELETE error:", error)
     const msg = error instanceof Error ? error.message : "Error desconocido"
     return NextResponse.json({ error: `Error al cancelar: ${msg}` }, { status: 500 })
