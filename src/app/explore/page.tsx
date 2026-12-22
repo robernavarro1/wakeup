@@ -149,6 +149,9 @@ function DailyPhrase() {
   )
 }
 
+// La cuenta de la tienda no es un profesional: no debe aparecer en los listados.
+const STORE_EMAIL = "tienda@wakeup-app.com"
+
 async function fetchRealProfessionals() {
   try {
     const users = await prisma.user.findMany({
@@ -160,7 +163,7 @@ async function fetchRealProfessionals() {
     })
 
     return users
-      .filter((u) => u.professionalProfile && u.professionalProfile.title !== "Wakeup Store")
+      .filter((u) => u.professionalProfile && u.email !== STORE_EMAIL)
       .map((u) => {
         const p = u.professionalProfile!
         const specialties = p.specialties

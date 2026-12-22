@@ -14,7 +14,8 @@ export default async function ProfessionalsPage() {
   const professionals = await prisma.user.findMany({
     where: {
       role: "PROFESSIONAL",
-      professionalProfile: { published: true, NOT: { title: "Wakeup Store" } },
+      professionalProfile: { published: true },
+      NOT: { email: "tienda@wakeup-app.com" },
     },
     include: {
       professionalProfile: true,
