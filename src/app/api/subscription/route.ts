@@ -98,21 +98,9 @@ async function startSubscriptionFlow(
   // Crear suscripción en Stripe (modo subscription — Stripe exige tarjeta)
   const price = await getOrCreatePrice(plan, planConfig)
 
-  const stripeSub = await stripe.subscriptions.create({
-    customer: customerId,
-    items: [{ price: price.id }],
-    trial_period_days: trialDays,
-    payment_settings: {
-      save_default_payment_method: "on_subscription",
-    },
-    metadata: {
-      userId,
-      profileId: profile.id,
-      plan,
-      promoCode: promoRecord?.code || "",
-    },
-  })
-
+  // La suscripción la crea Stripe Checkout cuando el profesional introduce la
+  // tarjeta. No se crea otra aquí: eso dejaba una suscripción huérfana sin
+  // tarjeta en Stripe por cada intento (riesgo de cobros dobles o impagos).
   // Escribir la suscripción local en estado PENDING_CARD.
   // NO se activa hasta que el webhook confirme la tarjeta.
   await prisma.professionalSubscription.upsert({
@@ -122,7 +110,7 @@ async function startSubscriptionFlow(
       maxCategories: planConfig.maxCategories,
       maxDisciplines: planConfig.maxDisciplines,
       status: "PENDING_CARD",
-      stripeSubscriptionId: stripeSub.id,
+      stripeSubscriptionId: null,
       hasCard: false,
       paymentMethodId: null,
       trialEndsAt: null,
@@ -133,7 +121,7 @@ async function startSubscriptionFlow(
       maxCategories: planConfig.maxCategories,
       maxDisciplines: planConfig.maxDisciplines,
       status: "PENDING_CARD",
-      stripeSubscriptionId: stripeSub.id,
+      stripeSubscriptionId: null,
       hasCard: false,
       paymentMethodId: null,
     },
@@ -148,6 +136,7 @@ async function startSubscriptionFlow(
     customer: customerId,
     mode: "subscription",
     payment_method_types: ["card"],
+    payment_method_collection: "always",
     line_items: [{ price: price.id, quantity: 1 }],
     subscription_data: {
       trial_period_days: trialDays,
@@ -172,7 +161,6 @@ async function startSubscriptionFlow(
   return {
     success: true,
     url: checkoutSession.url,
-    subscriptionId: stripeSub.id,
     trialDays,
     message: promoRecord
       ? `${promoRecord.freeMonths} meses gratis con código ${promoRecord.code} — introduce tu tarjeta para activar`
