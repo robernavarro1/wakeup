@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import { RegisterForm } from "./RegisterForm"
+import { googleAuthEnabled } from "@/lib/auth-providers"
 
 export default function RegisterPage() {
   return (
@@ -13,7 +14,7 @@ export default function RegisterPage() {
           </p>
         </div>
         <Suspense fallback={<div className="text-white/60 text-center">Cargando...</div>}>
-          <RegisterForm />
+          <RegisterForm googleEnabled={googleAuthEnabled} />
         </Suspense>
       </div>
     </div>

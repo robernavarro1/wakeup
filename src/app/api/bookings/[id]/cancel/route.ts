@@ -118,10 +118,10 @@ export async function POST(
       success: true,
       message: "Reserva cancelada. La plaza ha sido liberada.",
     })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Cancel error:", error)
     return NextResponse.json(
-      { error: `Error al cancelar: ${error?.message || "Error desconocido"}` },
+      { error: `Error al cancelar: ${error instanceof Error ? error.message : "Error desconocido"}` },
       { status: 500 }
     )
   }

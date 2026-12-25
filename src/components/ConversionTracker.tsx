@@ -3,6 +3,12 @@
 import { useEffect } from "react"
 import { useSearchParams } from "next/navigation"
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void
+  }
+}
+
 const CONVERSION_ID = "AW-18445097426"
 const CONVERSION_LABEL = "sOYLCI-42PQcENKzp9tE"
 
@@ -12,9 +18,7 @@ export function ConversionTracker() {
   useEffect(() => {
     const subSuccess = searchParams.get("subscription") === "success"
     if (subSuccess) {
-      // @ts-ignore
       if (typeof window.gtag === "function") {
-        // @ts-ignore
         window.gtag("event", "conversion", {
           send_to: `${CONVERSION_ID}/${CONVERSION_LABEL}`,
           value: 1.0,

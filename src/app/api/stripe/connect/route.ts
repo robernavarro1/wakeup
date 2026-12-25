@@ -98,7 +98,8 @@ export async function POST(request: Request) {
     })
 
     return NextResponse.json({ url: link.url, stripeAccountId: account.id })
-  } catch (error: any) {
+  } catch (caught: unknown) {
+    const error = caught as { type?: string; message?: string; code?: string; param?: string } | null
     console.error("Stripe Connect error:", error?.type, error?.message, error?.code, error?.param)
     const message = `Error de Stripe: ${error?.message || error?.code || "Error desconocido. Verifica STRIPE_SECRET_KEY."}`
     return NextResponse.json({ error: message }, { status: 500 })

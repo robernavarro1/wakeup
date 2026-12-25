@@ -2,12 +2,24 @@ import { getResend, MAIL_FROM } from "@/lib/resend"
 
 /**
  * Avisos internos para el dueño de Wakeup: registros nuevos, suscripciones
- * activadas y errores del servidor. Destino: ADMIN_EMAIL, o en su defecto
- * MAIL_REPLY_TO, o robernavarrotraiding@gmail.com.
+ * activadas y errores del servidor. Destino: ADMIN_EMAIL (admite varias
+ * direcciones separadas por comas), o en su defecto MAIL_REPLY_TO, o
+ * robernavarrotraiding@gmail.com. Además siempre se envían a
+ * robnavmer@gmail.com, el buzón que lee el informe diario de prospectos.
  * Nunca lanza: si el aviso falla, la petición del usuario sigue igual.
  */
 export const ADMIN_EMAIL =
   process.env.ADMIN_EMAIL || process.env.MAIL_REPLY_TO || "robernavarrotraiding@gmail.com"
+
+const ALWAYS_NOTIFY = "robnavmer@gmail.com"
+
+export const ADMIN_EMAILS: string[] = Array.from(
+  new Set(
+    [...ADMIN_EMAIL.split(","), ALWAYS_NOTIFY]
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean)
+  )
+)
 
 const lastSent = new Map<string, number>()
 
@@ -40,7 +52,7 @@ export async function notifyAdmin(
       .join("")
     await getResend().emails.send({
       from: MAIL_FROM,
-      to: ADMIN_EMAIL,
+      to: ADMIN_EMAILS,
       subject: `[Wakeup] ${subject}`,
       html: `<div style="font-family:-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px"><h2 style="font-size:16px;margin:0 0 12px">${esc(subject)}</h2><table cellpadding="0" cellspacing="0">${body}</table></div>`,
     })

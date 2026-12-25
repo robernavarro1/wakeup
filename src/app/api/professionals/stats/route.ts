@@ -69,7 +69,7 @@ export async function GET() {
     const profile = booking.client.userProfile
     const birthYear = profile?.birthYear
     const gender = profile?.gender
-    const city = booking.client.userProfile?.city || (booking.client as any).city || "No especificado"
+    const city = booking.client.userProfile?.city || "No especificado"
 
     if (birthYear) {
       const age = now.getFullYear() - birthYear

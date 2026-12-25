@@ -1,21 +1,35 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useSyncExternalStore } from "react"
 import Link from "next/link"
 
 const STORAGE_KEY = "wakeup-cookies-accepted"
 
-export function CookieConsentBanner() {
-  const [visible, setVisible] = useState(false)
+const listeners = new Set<() => void>()
 
-  useEffect(() => {
-    const accepted = localStorage.getItem(STORAGE_KEY)
-    if (!accepted) setVisible(true)
-  }, [])
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+function readAccepted(): boolean {
+  try {
+    return Boolean(localStorage.getItem(STORAGE_KEY))
+  } catch {
+    return true
+  }
+}
+
+export function CookieConsentBanner() {
+  // En el servidor se da por aceptado para no pintar el aviso antes de tiempo.
+  const accepted = useSyncExternalStore(subscribe, readAccepted, () => true)
+  const visible = !accepted
 
   function accept() {
-    localStorage.setItem(STORAGE_KEY, "true")
-    setVisible(false)
+    try {
+      localStorage.setItem(STORAGE_KEY, "true")
+    } catch {}
+    listeners.forEach((l) => l())
   }
 
   if (!visible) return null

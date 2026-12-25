@@ -1,7 +1,23 @@
 import Stripe from "stripe"
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
-  typescript: true,
+let client: Stripe | null = null
+
+function getStripe(): Stripe {
+  if (!client) {
+    client = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", { typescript: true })
+  }
+  return client
+}
+
+/**
+ * Cliente de Stripe creado la primera vez que se usa. Crearlo al importar el
+ * módulo rompía la compilación cuando no hay STRIPE_SECRET_KEY (CI y vistas
+ * previas): "Neither apiKey nor config.authenticator provided".
+ */
+export const stripe: Stripe = new Proxy({} as Stripe, {
+  get(_target, prop) {
+    return Reflect.get(getStripe(), prop)
+  },
 })
 
 /**

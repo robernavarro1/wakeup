@@ -13,12 +13,12 @@ export default async function DashboardPage() {
     include: {
       professionalProfile: {
         include: {
-          bookings: { include: { client: true, service: true, review: true }, orderBy: { date: "desc" }, take: 5 },
+          bookings: { include: { client: { select: { name: true, email: true } }, service: true, review: true }, orderBy: { date: "desc" }, take: 5 },
           subscription: true,
         },
       },
       clientBookings: {
-        include: { professional: true, service: true, review: true },
+        include: { professional: { select: { name: true, email: true } }, service: true, review: true },
         orderBy: { date: "desc" },
         take: 5,
       },
@@ -88,7 +88,7 @@ export default async function DashboardPage() {
                   {user.professionalProfile.bookings.map((booking) => (
                     <BookingCard
                       key={booking.id}
-                      booking={booking as any}
+                      booking={booking}
                       isPro={true}
                       currentUserId={user.id}
                     />
@@ -145,7 +145,7 @@ export default async function DashboardPage() {
               {user.clientBookings.map((booking) => (
                 <BookingCard
                   key={booking.id}
-                  booking={booking as any}
+                  booking={booking}
                   isPro={false}
                   currentUserId={user.id}
                 />

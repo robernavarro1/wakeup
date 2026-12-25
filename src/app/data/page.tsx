@@ -50,7 +50,7 @@ export default function DataPage() {
           <h2 className="mb-3 text-lg font-semibold text-white">3. Cómo ejercer tus derechos</h2>
           <p>Para ejercer cualquiera de tus derechos RGPD, envía un email a hola@wakeup-app.com con:</p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li>Asunto: "Ejercicio de derecho RGPD"</li>
+            <li>Asunto: «Ejercicio de derecho RGPD»</li>
             <li>Tu nombre completo y email asociado a la cuenta</li>
             <li>El derecho que deseas ejercer (acceso, rectificación, supresión, etc.)</li>
             <li>Cualquier información adicional necesaria para procesar tu solicitud</li>
@@ -80,7 +80,7 @@ export default function DataPage() {
           <p>
             Puedes solicitar una copia de todos tus datos personales en formato
             estructurado (JSON) enviando un email a hola@wakeup-app.com con el
-            asunto "Portabilidad de datos". Te enviaremos tus datos en un plazo
+            asunto «Portabilidad de datos». Te enviaremos tus datos en un plazo
             de 30 días.
           </p>
         </section>

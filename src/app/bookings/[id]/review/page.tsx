@@ -17,7 +17,7 @@ export default async function ReviewPage({
   const booking = await prisma.booking.findUnique({
     where: { id },
     include: {
-      professional: true,
+      professional: { select: { name: true } },
       review: true,
     },
   })

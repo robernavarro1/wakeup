@@ -16,7 +16,7 @@ function GoogleIcon() {
   )
 }
 
-export function RegisterForm() {
+export function RegisterForm({ googleEnabled = false }: { googleEnabled?: boolean }) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const roleParam = searchParams.get("role") || "STUDENT"
@@ -197,28 +197,32 @@ export function RegisterForm() {
         </button>
       </form>
 
-      {/* Divider */}
-      <div className="relative my-6">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-white/10" />
-        </div>
-        <div className="relative flex justify-center text-xs">
-          <span className="bg-[#0a0515] px-3 text-white/40">o regístrate con</span>
-        </div>
-      </div>
+      {googleEnabled && (
+        <>
+          {/* Divider */}
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full border-t border-white/10" />
+            </div>
+            <div className="relative flex justify-center text-xs">
+              <span className="bg-[#0a0515] px-3 text-white/40">o regístrate con</span>
+            </div>
+          </div>
 
-      {/* Google Sign-In */}
-      <button
-        type="button"
-        onClick={() => {
-          const role = searchParams.get("role") || "STUDENT"
-          signIn("google", { callbackUrl: role === "PROFESSIONAL" ? "/dashboard" : "/explore" })
-        }}
-        className="flex w-full items-center justify-center gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:border-white/20 hover:bg-white/[0.08]"
-      >
-        <GoogleIcon />
-        Continuar con Google
-      </button>
+          {/* Google Sign-In */}
+          <button
+            type="button"
+            onClick={() => {
+              const role = searchParams.get("role") || "STUDENT"
+              signIn("google", { callbackUrl: role === "PROFESSIONAL" ? "/dashboard" : "/explore" })
+            }}
+            className="flex w-full items-center justify-center gap-3 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:border-white/20 hover:bg-white/[0.08]"
+          >
+            <GoogleIcon />
+            Continuar con Google
+          </button>
+        </>
+      )}
 
       <p className="mt-6 text-center text-sm text-white/60">
         ¿Ya tienes cuenta?{" "}

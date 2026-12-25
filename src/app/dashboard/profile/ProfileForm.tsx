@@ -3,6 +3,25 @@
 import { useState, useEffect, useRef, useMemo } from "react"
 import { useRouter } from "next/navigation"
 import { PLANS } from "@/lib/plans"
+
+type PlanInfo = {
+  name: string
+  price: number
+  trialDays: number
+  maxCategories: number
+  maxDisciplines: number
+  benefits: readonly string[]
+}
+
+type SubscriptionData = {
+  subscription?: { plan?: string | null; status?: string | null; trialEndsAt?: string | null } | null
+  plans?: Record<string, PlanInfo>
+  hasCard?: boolean
+  isActive?: boolean
+  needsCard?: boolean
+  trialActive?: boolean
+  trialUsed?: boolean
+}
 import { SPECIALTIES } from "@/lib/specialties"
 
 interface Availability {
@@ -77,7 +96,7 @@ export function ProfileForm({
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
 
-  const [subData, setSubData] = useState<any>(null)
+  const [subData, setSubData] = useState<SubscriptionData | null>(null)
   const [subFetching, setSubFetching] = useState(true)
   const [subLoading, setSubLoading] = useState<string | null>(null)
   const [promoCode, setPromoCode] = useState("")
@@ -90,15 +109,15 @@ export function ProfileForm({
       .catch(() => setSubFetching(false))
   }, [])
 
-  const plans = subData?.plans || PLANS
+  const plans: Record<string, PlanInfo> = subData?.plans || PLANS
   const currentPlanKey = subData?.subscription?.plan || null
   const currentPlan = currentPlanKey ? plans[currentPlanKey] : null
   const trialEnds = subData?.subscription?.trialEndsAt ? new Date(subData.subscription.trialEndsAt) : null
-  const trialActive = subData?.trialActive
-  const trialUsed = subData?.trialUsed
-  const isSubActive = subData?.isActive
-  const hasCard = subData?.hasCard
-  const needsCard = subData?.needsCard
+  const trialActive = subData?.trialActive ?? false
+  const trialUsed = subData?.trialUsed ?? false
+  const isSubActive = subData?.isActive ?? false
+  const hasCard = subData?.hasCard ?? false
+  const needsCard = subData?.needsCard ?? false
 
   const maxCategories = currentPlan?.maxCategories ?? 0
   const maxDisciplines = currentPlan?.maxDisciplines ?? 0
@@ -511,7 +530,7 @@ export function ProfileForm({
 }
 
 function PlanControlledSection({ title, icon, gradient, unlocked, planName, limit, currentCount, children }: {
-  title: string; icon: string; gradient: string; unlocked: boolean | null; planName: string; limit: number; currentCount: number; children: React.ReactNode
+  title: string; icon: string; gradient: string; unlocked: boolean | null; planName?: string; limit: number; currentCount: number; children: React.ReactNode
 }) {
   return (
     <div className={`rounded-2xl border p-6 shadow-xl transition ${unlocked ? "border-amber-500/20 bg-gradient-to-br from-amber-950/50 to-purple-950/60 shadow-amber-950/20" : "border-purple-500/10 bg-purple-950/30 opacity-60"}`}>
@@ -539,7 +558,7 @@ function PlanControlledSection({ title, icon, gradient, unlocked, planName, limi
 }
 
 function SubscriptionSectionBlock({ subFetching, subData, plans, currentPlanKey, trialActive, trialUsed, trialEnds, subLoading, hasCard, needsCard, onPay, onSelect, onCancel, promoCode, setPromoCode, promoStatus, setPromoStatus }: {
-  subFetching: boolean; subData: any; plans: any; currentPlanKey: string | null; trialActive: boolean; trialUsed: boolean; trialEnds: Date | null; subLoading: string | null; hasCard: boolean; needsCard: boolean; onPay: (plan: string) => Promise<void>; onSelect: (plan: string) => Promise<void>; onCancel: () => Promise<void>; promoCode: string; setPromoCode: (v: string) => void; promoStatus: "idle" | "checking" | "valid" | "invalid"; setPromoStatus: (v: "idle" | "checking" | "valid" | "invalid") => void
+  subFetching: boolean; subData: SubscriptionData | null; plans: Record<string, PlanInfo>; currentPlanKey: string | null; trialActive: boolean; trialUsed: boolean; trialEnds: Date | null; subLoading: string | null; hasCard: boolean; needsCard: boolean; onPay: (plan: string) => Promise<void>; onSelect: (plan: string) => Promise<void>; onCancel: () => Promise<void>; promoCode: string; setPromoCode: (v: string) => void; promoStatus: "idle" | "checking" | "valid" | "invalid"; setPromoStatus: (v: "idle" | "checking" | "valid" | "invalid") => void
 }) {
   if (subFetching) return (
     <div className="rounded-2xl border border-purple-500/20 bg-purple-950/50 p-6">
@@ -628,7 +647,7 @@ function SubscriptionSectionBlock({ subFetching, subData, plans, currentPlanKey,
       </div>
 
       <div className="grid gap-6 sm:grid-cols-3">
-        {(Object.entries(plans) as [string, any][]).map(([key, plan]) => {
+        {Object.entries(plans).map(([key, plan]) => {
           const isCurrent = currentPlanKey === key
           const isCancelled = subData?.subscription?.status === "CANCELLED" && isCurrent
           return (

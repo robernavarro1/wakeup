@@ -17,7 +17,7 @@ const CANCEL_REASONS = [
 interface BookingCardProps {
   booking: {
     id: string
-    date: string
+    date: string | Date
     status: string
     notes?: string | null
     service?: {
@@ -28,8 +28,8 @@ interface BookingCardProps {
       location?: string | null
       virtualLink?: string | null
     } | null
-    client: { name?: string | null; email?: string | null }
-    professional: { name?: string | null; email?: string | null }
+    client?: { name?: string | null; email?: string | null }
+    professional?: { name?: string | null; email?: string | null }
     review?: { rating: number; comment?: string | null } | null
   }
   isPro: boolean
@@ -81,8 +81,8 @@ export default function BookingCard({ booking, isPro, currentUserId }: BookingCa
           <div>
             <p className="font-semibold text-purple-200">
               {isPro
-                ? booking.client.name || "Alumno"
-                : booking.professional.name || "Profesional"}
+                ? booking.client?.name || "Alumno"
+                : booking.professional?.name || "Profesional"}
             </p>
             <p className="mt-1 text-sm text-white/60">
               {new Date(booking.date).toLocaleDateString("es-ES", {

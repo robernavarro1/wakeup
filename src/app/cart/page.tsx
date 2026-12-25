@@ -5,15 +5,13 @@ import { CartContent } from "./CartContent"
 
 export default async function CartPage() {
   const session = await auth()
-  let items: any[] = []
-
-  if (session?.user) {
-    items = await prisma.cartItem.findMany({
-      where: { userId: session.user.id },
-      include: { product: { include: { profile: { select: { title: true } } } } },
-      orderBy: { createdAt: "desc" },
-    })
-  }
+  const items = session?.user
+    ? await prisma.cartItem.findMany({
+        where: { userId: session.user.id },
+        include: { product: { include: { profile: { select: { title: true } } } } },
+        orderBy: { createdAt: "desc" },
+      })
+    : []
 
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0)
 
