@@ -1,5 +1,5 @@
 import Link from "next/link"
-import MapComponent from "@/components/MapComponent"
+import MapComponent from "@/components/MapComponentLazy"
 import { ProfessionalCard } from "@/components/ProfessionalCard"
 import {
   CATEGORIES,
