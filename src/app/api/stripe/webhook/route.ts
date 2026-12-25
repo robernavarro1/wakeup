@@ -1,8 +1,20 @@
 import { NextResponse } from "next/server"
+import type Stripe from "stripe"
 import { stripe } from "@/lib/stripe"
 import { prisma } from "@/lib/prisma"
 import { getResend, MAIL_FROM, MAIL_REPLY_TO } from "@/lib/resend"
 import { notifyAdmin, notifyError } from "@/lib/notify"
+
+/**
+ * Desde la versión de la API "basil", la suscripción de una factura está en
+ * invoice.parent.subscription_details.subscription (invoice.subscription ya no
+ * existe, así que antes estos eventos no hacían nada).
+ */
+function invoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
+  const sub = invoice.parent?.subscription_details?.subscription
+  if (!sub) return null
+  return typeof sub === "string" ? sub : sub.id
+}
 
 export async function POST(request: Request) {
   const body = await request.text()
@@ -18,8 +30,8 @@ export async function POST(request: Request) {
   try {
     switch (event.type) {
       case "checkout.session.completed": {
-        const session = event.data.object as any
-        const { type, orderId, userId } = (session.metadata || {}) as any
+        const session = event.data.object
+        const { type, orderId, userId } = session.metadata ?? {}
 
         if (type === "cart" && orderId) {
           const order = await prisma.order.update({
@@ -185,8 +197,8 @@ export async function POST(request: Request) {
       }
 
       case "payment_intent.payment_failed": {
-        const failedIntent = event.data.object as any
-        const { orderId } = (failedIntent.metadata || {}) as any
+        const failedIntent = event.data.object
+        const { orderId } = failedIntent.metadata ?? {}
         if (orderId) {
           await prisma.order.update({
             where: { id: orderId },
@@ -197,7 +209,7 @@ export async function POST(request: Request) {
       }
 
       case "customer.subscription.updated": {
-        const sub = event.data.object as any
+        const sub = event.data.object
         const subMetadata = sub.metadata || {}
         if (subMetadata.profileId || subMetadata.userId) {
           const profile = subMetadata.profileId
@@ -218,7 +230,7 @@ export async function POST(request: Request) {
       }
 
       case "customer.subscription.deleted": {
-        const deletedSub = event.data.object as any
+        const deletedSub = event.data.object
         const delMeta = deletedSub.metadata || {}
         if (delMeta.profileId || delMeta.userId) {
           const profile = delMeta.profileId
@@ -235,9 +247,9 @@ export async function POST(request: Request) {
       }
 
       case "invoice.payment_succeeded": {
-        const invoice = event.data.object as any
-        if (invoice.subscription) {
-          const subId = invoice.subscription
+        const invoice = event.data.object
+        const subId = invoiceSubscriptionId(invoice)
+        if (subId) {
           const existing = await prisma.professionalSubscription.findFirst({
             where: { stripeSubscriptionId: subId },
           })
@@ -252,9 +264,9 @@ export async function POST(request: Request) {
       }
 
       case "invoice.payment_failed": {
-        const failedInvoice = event.data.object as any
-        if (failedInvoice.subscription) {
-          const subId = failedInvoice.subscription
+        const failedInvoice = event.data.object
+        const subId = invoiceSubscriptionId(failedInvoice)
+        if (subId) {
           const existing = await prisma.professionalSubscription.findFirst({
             where: { stripeSubscriptionId: subId },
           })

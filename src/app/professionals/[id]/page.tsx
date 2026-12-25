@@ -43,7 +43,7 @@ export default async function ProfessionalPage({
             where: { status: "COMPLETED" },
             include: {
               review: true,
-              client: true,
+              client: { select: { name: true } },
             },
           },
           products: {

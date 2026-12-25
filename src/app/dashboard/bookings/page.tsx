@@ -11,13 +11,13 @@ export default async function BookingsPage() {
     where: { id: session.user.id },
     include: {
       clientBookings: {
-        include: { professional: true, service: true, review: true },
+        include: { professional: { select: { name: true, email: true } }, service: true, review: true },
         orderBy: { date: "desc" },
       },
       professionalProfile: {
         include: {
           bookings: {
-            include: { client: true, service: true, review: true },
+            include: { client: { select: { name: true, email: true } }, service: true, review: true },
             orderBy: { date: "desc" },
           },
           services: true,
@@ -100,7 +100,7 @@ export default async function BookingsPage() {
           {(isPro ? proBookings : user.clientBookings).map((booking) => (
             <BookingCard
               key={booking.id}
-              booking={booking as any}
+              booking={booking}
               isPro={isPro}
               currentUserId={user.id}
             />
