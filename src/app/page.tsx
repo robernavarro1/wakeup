@@ -88,7 +88,7 @@ export default function Home() {
               <Link
                 key={cat.name}
                 href={cat.href}
-                {...((cat as any).external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                {...("external" in cat && cat.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="flex flex-col items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-4 text-center transition hover:border-purple-500/30 hover:bg-white/[0.05] sm:px-4 sm:py-5"
               >
                 <span className="text-2xl sm:text-3xl">{cat.icon}</span>

@@ -37,7 +37,7 @@ export default function MapComponent({
   useEffect(() => {
     import("leaflet").then((leaflet) => {
       setL(leaflet)
-      delete (leaflet.Icon.Default.prototype as any)._getIconUrl
+      delete (leaflet.Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl
       leaflet.Icon.Default.mergeOptions({
         iconRetinaUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png",
         iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",

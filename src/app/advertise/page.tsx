@@ -22,7 +22,7 @@ export default function AdvertisePage() {
         body: JSON.stringify({ adPlan: plan }),
       })
       const data = await res.json()
-      if (data.url) { window.location.href = data.url; return }
+      if (data.url) { window.location.assign(data.url); return }
       alert(data.error || "Error al procesar")
     } catch {
       alert("Error de conexión")

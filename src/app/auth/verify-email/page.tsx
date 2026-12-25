@@ -9,15 +9,12 @@ function VerifyContent() {
   const token = searchParams.get("token") || ""
   const email = searchParams.get("email") || ""
 
-  const [status, setStatus] = useState<"loading" | "success" | "error">("loading")
-  const [message, setMessage] = useState("")
+  const linkValid = Boolean(token && email)
+  const [status, setStatus] = useState<"loading" | "success" | "error">(linkValid ? "loading" : "error")
+  const [message, setMessage] = useState(linkValid ? "" : "Enlace de verificación inválido.")
 
   useEffect(() => {
-    if (!token || !email) {
-      setStatus("error")
-      setMessage("Enlace de verificación inválido.")
-      return
-    }
+    if (!linkValid) return
 
     fetch(`/api/auth/verify-email?token=${encodeURIComponent(token)}&email=${encodeURIComponent(email)}`)
       .then((r) => r.json())

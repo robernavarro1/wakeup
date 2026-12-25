@@ -8,7 +8,7 @@ import { checkRateLimit } from "./rate-limit"
 import { googleAuthEnabled } from "./auth-providers"
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: PrismaAdapter(prisma) as any,
+  adapter: PrismaAdapter(prisma),
   secret: process.env.NEXTAUTH_SECRET,
   session: { strategy: "jwt" },
   pages: {
@@ -72,7 +72,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
     async jwt({ token, user }) {
       if (user) {
-        token.role = (user as any).role || "STUDENT"
+        token.role = (user as { role?: string }).role || "STUDENT"
         token.id = user.id
       }
       // Si el usuario vino de Google y no tiene role en BD, cargarlo

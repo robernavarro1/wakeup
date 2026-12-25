@@ -12,7 +12,7 @@ function CartBadge() {
       .then((r) => r.json())
       .then((data) => {
         const items = data.items || []
-        setCount(items.reduce((sum: number, item: any) => sum + item.quantity, 0))
+        setCount(items.reduce((sum: number, item: { quantity: number }) => sum + item.quantity, 0))
       })
       .catch(() => {})
   }, [])
